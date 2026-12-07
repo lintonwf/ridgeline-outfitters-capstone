@@ -1,0 +1,17 @@
+{
+  "cooldownPeriod": 300,
+  "maxReplicas": 5,
+  "minReplicas": 1,
+  "pollingInterval": 30,
+  "rules": [
+    {
+      "http": {
+        "auth": [],
+        "metadata": {
+          "concurrentRequests": "5"
+        }
+      },
+      "name": "http-scale-rule"
+    }
+  ]
+}

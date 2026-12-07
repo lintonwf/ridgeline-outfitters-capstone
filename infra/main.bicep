@@ -139,6 +139,16 @@ module governance 'modules/governance.bicep' = {
   }
 }
 
+// 7. Monitoring: Central Log Analytics Workspace (OPS-1)
+module monitoring 'modules/monitoring.bicep' = {
+  name: 'deploy-monitoring'
+  params: {
+    location: location
+    workspaceName: 'log-${suffix}'
+    tags: commonTags
+  }
+}
+
 output policyAssignmentName string = governance.outputs.policyAssignmentName
 output vnetId string = network.outputs.vnetId
 output webAppDefaultHostName string = compute.outputs.webAppDefaultHostName
@@ -147,3 +157,5 @@ output apiInternalFqdn string = compute.outputs.apiInternalFqdn
 output sqlServerFqdn string = database.outputs.sqlServerFqdn
 output keyVaultName string = security.outputs.keyVaultName
 output storageAccountName string = storage.outputs.storageAccountName
+output logAnalyticsWorkspaceId string = monitoring.outputs.workspaceId
+output logAnalyticsWorkspaceName string = monitoring.outputs.workspaceName

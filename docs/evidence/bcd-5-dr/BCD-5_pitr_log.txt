@@ -1,0 +1,10 @@
+PITR Start: 2026-12-07T18:32:28Z | Target Restore Point: 2026-12-07T18:17:27Z
+Name                       Tier    Family    Capacity    MaxSize    ElasticPool
+-------------------------  ------  --------  ----------  ---------  -------------
+sqldb-ridgeline-pitr-test  Basic             5           2GB
+PITR Complete: 2026-12-07T18:35:09Z | Elapsed: 162s (~2m 42s)
+Name                       Status    CreationDate
+-------------------------  --------  --------------------------------
+sqldb-ridgeline-pitr-test  Online    2026-12-07T18:34:33.227000+00:00
+master                     Online    2026-11-23T23:44:43.680000+00:00
+sqldb-ridgeline-prod-wus3  Online    2026-11-23T23:45:57.313000+00:00
