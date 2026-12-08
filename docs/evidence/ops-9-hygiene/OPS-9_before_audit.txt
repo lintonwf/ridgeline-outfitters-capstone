@@ -1,0 +1,56 @@
+=== OPS-9 HYGIENE AUDIT (BEFORE) - 2026-12-08T16:40:59Z ===
+
+--- 1. All Resource Groups (Check for Leftover DR Groups) ---
+Name                                                       Location    State
+---------------------------------------------------------  ----------  ---------
+NetworkWatcherRG                                           centralus   Succeeded
+rg-ridgeline-prod-wus3                                     westus3     Succeeded
+ME_cae-ridgeline-prod-wus3_rg-ridgeline-prod-wus3_westus3  westus3     Succeeded
+
+--- 2. Orphaned Resources (Unattached Disks, Unused Public IPs, Unused NICs) ---
+
+--- 2b. Unattached Managed Disks (Subscription-Wide) ---
+
+Unused Public IPs:
+
+Unused NICs:
+
+
+--- 3. NSG Custom Rules Audit (Check for Unused Firewall Rules) ---
+NSG: nsg-proxy-ridgeline-prod-wus3
+Name                              Priority    Access    Direction    Source    DestPort
+--------------------------------  ----------  --------  -----------  --------  ----------
+Allow-HTTPS-Inbound-Internet      100         Allow     Inbound      Internet  443
+Allow-HTTP-Inbound-ACME-Redirect  110         Allow     Inbound      Internet  80
+Deny-All-Inbound                  4096        Deny      Inbound      *         *
+NSG: nsg-web-ridgeline-prod-wus3
+Name                    Priority    Access    Direction    Source       DestPort
+----------------------  ----------  --------  -----------  -----------  ----------
+Allow-HTTPS-From-Proxy  100         Allow     Inbound      10.0.0.0/24  443
+Deny-All-Inbound        4096        Deny      Inbound      *            *
+NSG: nsg-app-ridgeline-prod-wus3
+Name                  Priority    Access    Direction    Source       DestPort
+--------------------  ----------  --------  -----------  -----------  ----------
+Allow-HTTPS-From-Web  100         Allow     Inbound      10.0.1.0/24  443
+Deny-All-Inbound      4096        Deny      Inbound      *            *
+NSG: nsg-data-ridgeline-prod-wus3
+Name                 Priority    Access    Direction    Source       DestPort
+-------------------  ----------  --------  -----------  -----------  ----------
+Allow-TSQL-From-App  100         Allow     Inbound      10.0.2.0/24  1433
+Deny-All-Inbound     4096        Deny      Inbound      *            *
+
+--- 4. SQL Server Firewall Rules (Should Be Empty / Private-Only) ---
+
+
+--- 5. Container App Revisions (Check for Inactive/Old Revisions) ---
+Name                                   Active    Traffic    Created
+-------------------------------------  --------  ---------  -------------------------
+ca-proxy-ridgeline-prod-wus3--0000012  True      100        2026-12-06T23:11:36+00:00
+
+--- 6. Log Analytics Retention & Table Archive Settings ---
+Name                     RetentionDays    Sku
+-----------------------  ---------------  ---------
+log-ridgeline-prod-wus3  30               PerGB2018
+Table          InteractiveRetentionDays    TotalRetentionWithArchiveDays
+-------------  --------------------------  -------------------------------
+AzureActivity  90                          90

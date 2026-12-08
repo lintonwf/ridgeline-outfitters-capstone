@@ -1,0 +1,16 @@
+=== OPS-9 HYGIENE AUDIT (AFTER) - 2026-12-08T16:50:06Z ===
+Name                                                       Location    State
+---------------------------------------------------------  ----------  ---------
+NetworkWatcherRG                                           centralus   Succeeded
+rg-ridgeline-prod-wus3                                     westus3     Succeeded
+ME_cae-ridgeline-prod-wus3_rg-ridgeline-prod-wus3_westus3  westus3     Succeeded
+
+Name                     RetentionDays    Sku
+-----------------------  ---------------  ---------
+log-ridgeline-prod-wus3  30               PerGB2018
+Table          InteractiveRetentionDays    TotalRetentionWithArchiveDays
+-------------  --------------------------  -------------------------------
+AzureActivity  90                          180
+Table               InteractiveRetentionDays    TotalRetentionWithArchiveDays
+------------------  --------------------------  -------------------------------
+AppServiceHTTPLogs  30                          90
