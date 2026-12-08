@@ -21,9 +21,9 @@ function getEnvironment() {
 }
 
 const FALLBACK_CATALOG = [
-  { sku: 'RO-TN-01', name: 'Sierra 2-Person Backpacking Tent', category: 'Shelter', price: 189.00, stock: 14 },
-  { sku: 'RO-PK-04', name: 'Mojave 55L Trail Pack', category: 'Packs', price: 145.00, stock: 22 },
-  { sku: 'RO-JK-09', name: 'Tahoe All-Weather Shell Jacket', category: 'Apparel', price: 129.50, stock: 31 },
+  { sku: 'RO-TN-01', name: 'Blue Ridge 2-Person Backpacking Tent', category: 'Shelter', price: 189.00, stock: 14 },
+  { sku: 'RO-PK-04', name: 'Shenandoah 55L Trail Pack', category: 'Packs', price: 145.00, stock: 22 },
+  { sku: 'RO-JK-09', name: 'Appalachian All-Weather Shell Jacket', category: 'Apparel', price: 129.50, stock: 31 },
   { sku: 'RO-ST-12', name: 'Summit Compact Titanium Camp Stove', category: 'Camp Kitchen', price: 48.00, stock: 40 }
 ];
 
